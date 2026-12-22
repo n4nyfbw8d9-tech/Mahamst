@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Hamster Friend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="scene"></canvas>
+  <div id="dot" hidden></div>
+  <div id="big" aria-live="polite"></div>
+
+  <section id="welcome">
+    <h1>Your hamster is waiting</h1>
+    <p>Allow the camera, microphone and motion sensors.</p>
+    <label id="passRow">Passcode <input id="passcode" type="password" autocomplete="off"></label>
+    <button id="start" disabled>Meet him</button>
+  </section>
+
+  <div id="ui" hidden>
+    <header>
+      <button id="mic" data-state="off"><i></i><span id="micLabel">Mic off</span></button>
+      <span class="grow"></span>
+      <button id="flip" aria-label="Switch camera">🔄</button>
+      <button id="settingsButton" aria-label="Settings and memory">⚙️</button>
+    </header>
+    <p id="caption" hidden dir="auto"></p>
+    <button id="find" hidden>Call him back</button>
+    <div id="actions" hidden>
+      <button data-a="come">Come here</button>
+      <button data-a="wave">Wave</button>
+      <button data-a="highfive">High five</button>
+      <button data-a="handshake">Shake paw</button>
+      <button data-a="dance">Dance</button>
+      <button data-a="jump">Jump</button>
+      <button data-a="run">Run</button>
+      <button data-a="sit">Sit</button>
+      <button data-a="sleep">Sleep</button>
+      <button data-a="stretch">Stretch</button>
+      <button data-a="rps">Rock paper scissors</button>
+      <button data-a="guess">Guessing game</button>
+      <button data-a="joke">Joke or story</button>
+      <button data-a="follow">Follow my hand</button>
+      <button data-a="copy">Copy my gestures</button>
+      <button data-a="climb">Hop on object</button>
+    </div>
+    <form id="typing" hidden><input id="text" placeholder="Say something…" autocomplete="off" dir="auto"><button>Send</button></form>
+    <footer>
+      <button id="type" aria-label="Type instead">⌨️</button>
+      <button id="actionsButton">🐾 Play</button>
+    </footer>
+  </div>
+
+  <p id="toast" role="status" hidden></p>
+
+  <dialog id="panel">
+    <form method="dialog"><button class="close">Done</button></form>
+    <h2>Settings</h2>
+    <label>Language
+      <select id="lang">
+        <option value="en-US">English</option>
+        <option value="fr-FR">Français</option>
+        <option value="ar-MA">الدارجة المغربية</option>
+      </select>
+    </label>
+    <label>His name <input id="name" maxlength="24"></label>
+    <label>His size <input id="size" type="range" min="0.5" max="1.4" step="0.05"></label>
+    <label><input id="captions" type="checkbox"> Captions</label>
+    <label><input id="headphones" type="checkbox"> Headphones: interrupt him by talking</label>
+    <label><input id="initiative" type="checkbox"> He may start conversations</label>
+    <h2>Memory</h2>
+    <label>Your name <input id="userName" maxlength="40"></label>
+    <ul id="facts"></ul>
+    <p id="noFacts">Nothing remembered yet.</p>
+    <p id="turns"></p>
+    <button id="clearHistory">Forget recent conversation</button>
+    <button id="wipe">Delete all memory</button>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
